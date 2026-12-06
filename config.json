@@ -1,0 +1,7 @@
+{
+  "instance": "https://radar.zichuanlan.top",
+  "local_port": 8791,
+  "sync_minutes": 15,
+  "timeout": 20,
+  "cache_ttl": 600
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+logs/
+.venv/
+node_modules/
