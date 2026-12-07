@@ -91,6 +91,23 @@ Agent 会按 `SKILL.md` 里的选路规则调命令，输出时保留原始链�
 
 协议是 stdio JSON-RPC，版本 2024-11-05，无第三方依赖。
 
+## Docker 运行
+
+不想在本机常驻 Python 服务，或者要放到服务器上，可以直接用 compose。镜像只跑聚合服务，CLI 和 MCP 仍然用本机 Python 调接口。
+
+```bash
+docker compose up -d --build
+curl -s http://127.0.0.1:8791/health
+```
+
+默认映射到 8791。如果本机 launchd 服务已经占了这个端口，换一个：
+
+```bash
+RADAR_PORT=8792 docker compose up -d --build
+```
+
+数据放在 named volume `radar-data`，重建容器不会丢。彻底清掉用 `docker compose down -v`。镜像以非 root 用户运行，端口只映射到 127.0.0.1，不会暴露到局域网。
+
 ## 本地接口
 
 服务只监听 `127.0.0.1:8791`，不对外暴露。
@@ -143,6 +160,8 @@ bash install.sh --uninstall
 ├── SKILL.md                  Agent Skill 定义与工作流
 ├── install.sh                安装、卸载、开机自启
 ├── config.json               实例地址、端口、同步间隔
+├── Dockerfile                容器镜像
+├── docker-compose.yml        本地或服务器编排
 ├── scripts/
 │   ├── radar.py              命令行入口
 │   ├── radar_service.py      本地聚合服务与 SQLite 索引

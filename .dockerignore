@@ -1,0 +1,10 @@
+.git
+.github
+tests
+__pycache__
+**/__pycache__
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.DS_Store

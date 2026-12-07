@@ -765,8 +765,9 @@ def main():
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     threading.Thread(target=scheduler_loop, daemon=True).start()
     port = int(CONFIG["local_port"])
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"resource-radar 已启动 http://127.0.0.1:{port}  DB={DB_PATH}", flush=True)
+    host = os.environ.get("RADAR_HOST", "127.0.0.1")
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"resource-radar 已启动 http://{host}:{port}  DB={DB_PATH}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,17 @@
+name: resource-radar
+
+services:
+  radar:
+    build: .
+    image: resource-radar:1.1.0
+    ports:
+      - "127.0.0.1:${RADAR_PORT:-8791}:8791"
+    environment:
+      RESOURCE_RADAR_HOME: /data
+      RADAR_HOST: 0.0.0.0
+    volumes:
+      - radar-data:/data
+    restart: unless-stopped
+
+volumes:
+  radar-data:
